@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* ===== Design Tokens ===== */
+@theme {
+  --color-base: #0d1117;
+  --color-card: #161b22;
+  --color-surface: #21262d;
+  --color-content: #e6edf3;
+  --color-muted: #8b949e;
+  --color-accent: #58a6ff;
+  --color-accent-light: #79c0ff;
+  --color-edge: #30363d;
+  --color-purple: #a371f7;
+  --color-danger: #f85149;
+  --color-danger-dark: #b62324;
+  --color-success: #3fb950;
+  --color-success-dark: #238636;
+  --color-warning: #f0c000;
+  --font-mono: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* Bar-color variables referenced by inline JS styles */
+:root {
+  --bar-default: #58a6ff;
+  --bar-compare: #f85149;
+  --bar-swap: #f0c000;
+  --bar-sorted: #3fb950;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Global Base ===== */
+html {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 280px;
+  background: var(--color-base);
+  color: var(--color-content);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Hamburger Animation ===== */
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-content);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hamburger { top: 50%; transform: translate(-50%, -50%); }
+.hamburger::before { content: ""; top: -6px; }
+.hamburger::after { content: ""; top: 6px; }
+.hamburger.open { background: transparent; }
+.hamburger.open::before { top: 0; transform: translateX(-50%) rotate(45deg); }
+.hamburger.open::after { top: 0; transform: translateX(-50%) rotate(-45deg); }
+
+/* ===== Range Slider ===== */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-surface);
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: none;
+  cursor: pointer;
+}
+input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Custom Scrollbar ===== */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--color-edge) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 5px; height: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-edge); border-radius: 3px; }
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Animations ===== */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes historySlideIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-slide-down { animation: slideDown 0.2s ease; }
+.animate-history-slide { animation: historySlideIn 0.2s ease; }
